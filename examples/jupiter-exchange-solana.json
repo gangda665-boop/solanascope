@@ -1,0 +1,139 @@
+{
+  "input": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "fetchedAt": "2026-12-04T02:49:28.072Z",
+  "token": {
+    "name": "Jupiter",
+    "symbol": "JUP",
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "coingeckoId": "jupiter-exchange-solana",
+    "priceUsd": 0.2355532388,
+    "fdvUsd": 1616245108.79163,
+    "marketCapUsd": 781757156,
+    "totalReserveUsd": 3198193.5729818023,
+    "volume24hUsd": 7964121.532210421,
+    "poolCount": 20,
+    "oldestPoolAgeDays": 1030.0311698148148,
+    "topPoolShare": 0.5016906449174237,
+    "priceChange24hPct": 1.4204,
+    "priceChange7dPct": -1.53554,
+    "athDrawdownPct": 88.2243,
+    "dailyVolPct": 5.065441502574222,
+    "communityScore": null,
+    "hasWebsite": false,
+    "hasExplorer": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "circulatingKnown": true,
+    "pools": [
+      {
+        "name": "JUP / SOL",
+        "dex": "meteora",
+        "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+        "reserveUsd": 1604504,
+        "volume24hUsd": 2524668,
+        "priceUsd": 0.2354408827,
+        "createdAt": "2024-03-19T03:11:43Z"
+      },
+      {
+        "name": "JUP / SOL",
+        "dex": "orca",
+        "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+        "reserveUsd": 468463,
+        "volume24hUsd": 2274620,
+        "priceUsd": 0.2348124014,
+        "createdAt": "2026-05-01T00:00:03Z"
+      },
+      {
+        "name": "JUP / USDC",
+        "dex": "meteora",
+        "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+        "reserveUsd": 198843,
+        "volume24hUsd": 511551,
+        "priceUsd": 0.2363250922,
+        "createdAt": "2024-05-27T22:12:00Z"
+      },
+      {
+        "name": "JUP / USDC",
+        "dex": "zerofi",
+        "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
+        "reserveUsd": 68846,
+        "volume24hUsd": 1301213,
+        "priceUsd": 0.2360152067,
+        "createdAt": "2026-06-16T00:25:35Z"
+      },
+      {
+        "name": "JUP / JitoSOL",
+        "dex": "meteora",
+        "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+        "reserveUsd": 346831,
+        "volume24hUsd": 158184,
+        "priceUsd": 0.2384535104,
+        "createdAt": "2024-03-19T03:11:43Z"
+      }
+    ]
+  },
+  "result": {
+    "score": 79,
+    "grade": "B",
+    "verdict": "Solid profile — tradable with normal care; check the flags below before sizing a position.",
+    "categories": [
+      {
+        "key": "liquidity",
+        "weight": 25,
+        "score": 92,
+        "label": "Liquidity depth",
+        "detail": "Total pooled reserves $3,198,194 across 20 pool(s)."
+      },
+      {
+        "key": "activity",
+        "weight": 20,
+        "score": 71,
+        "label": "Trading activity",
+        "detail": "24h volume $7,964,122 (0.49% of FDV turns over per day)."
+      },
+      {
+        "key": "maturity",
+        "weight": 20,
+        "score": 100,
+        "label": "Market maturity",
+        "detail": "FDV $1,616,245,109; oldest pool 1030 days old."
+      },
+      {
+        "key": "stability",
+        "weight": 15,
+        "score": 65,
+        "label": "Price stability",
+        "detail": "30-day daily volatility 5.07% (std. dev. of daily log returns)."
+      },
+      {
+        "key": "transparency",
+        "weight": 20,
+        "score": 58,
+        "label": "Transparency",
+        "detail": "5 of 6 public-information checks present."
+      }
+    ],
+    "flags": [
+      {
+        "severity": "low",
+        "title": "Low turnover",
+        "detail": "Less than 1% of FDV trades per day — price discovery is slow."
+      }
+    ],
+    "metrics": {
+      "liquidityUsd": 3198193.5729818023,
+      "volume24hUsd": 7964121.532210421,
+      "turnoverPct": 0.49,
+      "fdvUsd": 1616245108.79163,
+      "marketCapUsd": 781757156,
+      "poolCount": 20,
+      "oldestPoolAgeDays": 1030,
+      "topPoolShare": 0.502,
+      "priceChange24hPct": 1.42,
+      "priceChange7dPct": -1.54,
+      "dailyVolPct": 5.07,
+      "athDrawdownPct": 88.2,
+      "communityScore": null
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "input": "So11111111111111111111111111111111111111112",
+  "fetchedAt": "2026-12-04T02:49:38.716Z",
+  "token": {
+    "name": "Wrapped SOL",
+    "symbol": "SOL",
+    "address": "So11111111111111111111111111111111111111112",
+    "coingeckoId": "wrapped-solana",
+    "priceUsd": 67.9925154636,
+    "fdvUsd": 943146627.695271,
+    "marketCapUsd": 940778216,
+    "totalReserveUsd": 16083900172.0812,
+    "volume24hUsd": 434370779.72760963,
+    "poolCount": 20,
+    "oldestPoolAgeDays": 217.11780921296295,
+    "topPoolShare": 0.1376656194125265,
+    "priceChange24hPct": -4.43761,
+    "priceChange7dPct": -4.89711,
+    "athDrawdownPct": 76.62762659317947,
+    "dailyVolPct": 3.302444985170884,
+    "communityScore": null,
+    "hasWebsite": true,
+    "hasExplorer": true,
+    "hasTwitter": true,
+    "hasDescription": false,
+    "circulatingKnown": true,
+    "pools": [
+      {
+        "name": "MONERO / SOL",
+        "dex": "raydium-clmm",
+        "address": "8cMgHPCdGTUxRgxtbBWss47dVK7Qeqi6F6Y4sPmDkatZ",
+        "reserveUsd": 2165264789,
+        "volume24hUsd": 2781400,
+        "priceUsd": 347.3738759691,
+        "createdAt": "2026-12-02T17:28:04Z"
+      },
+      {
+        "name": "MONERO / SOL",
+        "dex": "raydium-clmm",
+        "address": "EmcrVz9WW3pWc6Zty1QMQ76RCjHnSdNpj54Muv6NMvNp",
+        "reserveUsd": 2188409431,
+        "volume24hUsd": 2697027,
+        "priceUsd": 341.8781083453,
+        "createdAt": "2026-12-03T14:30:19Z"
+      },
+      {
+        "name": "MONERO / SOL",
+        "dex": "raydium-clmm",
+        "address": "BuUSrDuiEm6a2ARqvyuFeJLXBa33Hokj4mAHFBWYuHay",
+        "reserveUsd": 2192773535,
+        "volume24hUsd": 2025073,
+        "priceUsd": 343.2940931006,
+        "createdAt": "2026-12-03T15:49:36Z"
+      },
+      {
+        "name": "SOL / USDC",
+        "dex": "orca",
+        "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "reserveUsd": 17633365,
+        "volume24hUsd": 229508223,
+        "priceUsd": 67.9537698493,
+        "createdAt": "2026-05-01T00:00:06Z"
+      },
+      {
+        "name": "XMR / SOL",
+        "dex": "raydium-clmm",
+        "address": "2rf6SFCnqczznYW4ZZyF4xotCEkytbCDXuiZjM3XCgY5",
+        "reserveUsd": 2214200080,
+        "volume24hUsd": 1748110,
+        "priceUsd": 328.7830436839,
+        "createdAt": "2026-12-03T14:15:44Z"
+      }
+    ]
+  },
+  "result": {
+    "score": 87,
+    "grade": "A",
+    "verdict": "Strong profile — deep liquidity, active trading and a mature market footprint.",
+    "categories": [
+      {
+        "key": "liquidity",
+        "weight": 25,
+        "score": 100,
+        "label": "Liquidity depth",
+        "detail": "Total pooled reserves $16,083,900,172 across 20 pool(s)."
+      },
+      {
+        "key": "activity",
+        "weight": 20,
+        "score": 100,
+        "label": "Trading activity",
+        "detail": "24h volume $434,370,780 (46.06% of FDV turns over per day)."
+      },
+      {
+        "key": "maturity",
+        "weight": 20,
+        "score": 94,
+        "label": "Market maturity",
+        "detail": "FDV $943,146,628; oldest pool 217 days old."
+      },
+      {
+        "key": "stability",
+        "weight": 15,
+        "score": 76,
+        "label": "Price stability",
+        "detail": "30-day daily volatility 3.30% (std. dev. of daily log returns)."
+      },
+      {
+        "key": "transparency",
+        "weight": 20,
+        "score": 58,
+        "label": "Transparency",
+        "detail": "5 of 6 public-information checks present."
+      }
+    ],
+    "flags": [],
+    "metrics": {
+      "liquidityUsd": 16083900172.0812,
+      "volume24hUsd": 434370779.72760963,
+      "turnoverPct": 46.06,
+      "fdvUsd": 943146627.695271,
+      "marketCapUsd": 940778216,
+      "poolCount": 20,
+      "oldestPoolAgeDays": 217,
+      "topPoolShare": 0.138,
+      "priceChange24hPct": -4.44,
+      "priceChange7dPct": -4.9,
+      "dailyVolPct": 3.3,
+      "athDrawdownPct": 76.6,
+      "communityScore": null
+    }
+  }
+}

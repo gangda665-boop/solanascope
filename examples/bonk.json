@@ -1,0 +1,144 @@
+{
+  "input": "bonk",
+  "fetchedAt": "2026-12-04T02:49:17.333Z",
+  "token": {
+    "name": "Bonk",
+    "symbol": "BONK",
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "coingeckoId": "bonk",
+    "priceUsd": 0.000002044412295,
+    "fdvUsd": 179896554.336907,
+    "marketCapUsd": 179623909,
+    "totalReserveUsd": 1365895.285672499,
+    "volume24hUsd": 1082154.3112675552,
+    "poolCount": 20,
+    "oldestPoolAgeDays": 1428.7724807060185,
+    "topPoolShare": 0.1487821323725736,
+    "priceChange24hPct": -4.03712,
+    "priceChange7dPct": -6.08642,
+    "athDrawdownPct": 96.49785407725322,
+    "dailyVolPct": 4.7098663476372025,
+    "communityScore": null,
+    "hasWebsite": true,
+    "hasExplorer": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "circulatingKnown": true,
+    "pools": [
+      {
+        "name": "Bonk / USDC",
+        "dex": "meteora",
+        "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+        "reserveUsd": 189911,
+        "volume24hUsd": 548520,
+        "priceUsd": 0.000002044412295,
+        "createdAt": "2026-05-01T01:08:20Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "orca",
+        "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+        "reserveUsd": 203221,
+        "volume24hUsd": 343481,
+        "priceUsd": 0.000002031651489,
+        "createdAt": "2026-05-01T00:00:04Z"
+      },
+      {
+        "name": "Bonk / USDC",
+        "dex": "zerofi",
+        "address": "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+        "reserveUsd": 63373,
+        "volume24hUsd": 46046,
+        "priceUsd": 0.000002045660083,
+        "createdAt": "2026-06-16T19:28:58Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "meteora",
+        "address": "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+        "reserveUsd": 46393,
+        "volume24hUsd": 18438,
+        "priceUsd": 0.000002056234199,
+        "createdAt": "2024-03-19T03:11:43Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "orca",
+        "address": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+        "reserveUsd": 52144,
+        "volume24hUsd": 9639,
+        "priceUsd": 0.000002054702506,
+        "createdAt": "2023-07-05T14:33:04Z"
+      }
+    ]
+  },
+  "result": {
+    "score": 77,
+    "grade": "B",
+    "verdict": "Solid profile — tradable with normal care; check the flags below before sizing a position.",
+    "categories": [
+      {
+        "key": "liquidity",
+        "weight": 25,
+        "score": 90,
+        "label": "Liquidity depth",
+        "detail": "Total pooled reserves $1,365,895 across 20 pool(s)."
+      },
+      {
+        "key": "activity",
+        "weight": 20,
+        "score": 63,
+        "label": "Trading activity",
+        "detail": "24h volume $1,082,154 (0.60% of FDV turns over per day)."
+      },
+      {
+        "key": "maturity",
+        "weight": 20,
+        "score": 89,
+        "label": "Market maturity",
+        "detail": "FDV $179,896,554; oldest pool 1429 days old."
+      },
+      {
+        "key": "stability",
+        "weight": 15,
+        "score": 67,
+        "label": "Price stability",
+        "detail": "30-day daily volatility 4.71% (std. dev. of daily log returns)."
+      },
+      {
+        "key": "transparency",
+        "weight": 20,
+        "score": 70,
+        "label": "Transparency",
+        "detail": "6 of 6 public-information checks present."
+      }
+    ],
+    "flags": [
+      {
+        "severity": "low",
+        "title": "Low turnover",
+        "detail": "Less than 1% of FDV trades per day — price discovery is slow."
+      },
+      {
+        "severity": "low",
+        "title": "Down sharply from all-time high",
+        "detail": "Currently 96% below its all-time high."
+      }
+    ],
+    "metrics": {
+      "liquidityUsd": 1365895.285672499,
+      "volume24hUsd": 1082154.3112675552,
+      "turnoverPct": 0.6,
+      "fdvUsd": 179896554.336907,
+      "marketCapUsd": 179623909,
+      "poolCount": 20,
+      "oldestPoolAgeDays": 1429,
+      "topPoolShare": 0.149,
+      "priceChange24hPct": -4.04,
+      "priceChange7dPct": -6.09,
+      "dailyVolPct": 4.71,
+      "athDrawdownPct": 96.5,
+      "communityScore": null
+    }
+  }
+}
