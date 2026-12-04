@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolanaScope — Solana Token Due-Diligence Agent</title>
+<meta name="description" content="A rule-based agent that investigates any Solana token with live CoinGecko data and returns a structured due-diligence report. No sign-up, no wallet, no paid API.">
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8;
+          --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --accent:#9945ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  h1 span { color:var(--accent); }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  input[type=text] { flex:1; min-width:220px; padding:12px 14px; font-size:1rem; border-radius:8px;
+    border:1px solid var(--line); background:#0f172a; color:var(--text); }
+  button { padding:12px 20px; font-size:1rem; border:0; border-radius:8px; cursor:pointer;
+    background:var(--accent); color:#fff; font-weight:600; }
+  button:disabled { opacity:.55; cursor:wait; }
+  .chip { padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:transparent;
+    color:var(--text); font-size:.9rem; cursor:pointer; }
+  .chip:hover { border-color:var(--accent); }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .score { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .score-num { font-size:3.2rem; font-weight:800; line-height:1; }
+  .grade { display:inline-block; padding:4px 12px; border-radius:8px; font-weight:800; font-size:1.2rem; }
+  .grade-A { background:#14532d; color:#4ade80; } .grade-B { background:#1e3a5f; color:#7dd3fc; }
+  .grade-C { background:#451a03; color:#fbbf24; } .grade-D { background:#450a0a; color:#fca5a5; }
+  .grade-F { background:#450a0a; color:#ef4444; }
+  .bar { height:10px; border-radius:5px; background:#0f172a; overflow:hidden; margin:6px 0 2px; }
+  .bar > div { height:100%; background:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  td, th { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .flag { border-left:4px solid var(--amber); padding:10px 12px; margin:8px 0; background:#0f172a; border-radius:0 8px 8px 0; }
+  .flag.high { border-color:var(--red); } .flag.low { border-color:var(--muted); }
+  .flag b { text-transform:uppercase; font-size:.8rem; letter-spacing:.04em; }
+  .flag.high b { color:var(--red); } .flag.medium b { color:var(--amber); } .flag.low b { color:var(--muted); }
+  .error { border-left:4px solid var(--red); padding:12px; background:#450a0a55; border-radius:8px; }
+  .spinner { color:var(--muted); }
+  footer { color:var(--muted); font-size:.85rem; margin-top:28px; }
+  footer a { color:var(--muted); }
+  .pill { display:inline-block; font-size:.8rem; padding:2px 8px; border-radius:999px; background:#0f172a; border:1px solid var(--line); color:var(--muted); margin-right:6px; }
+  code { background:#0f172a; padding:2px 6px; border-radius:4px; font-size:.9em; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔍 Solana<span>Scope</span></h1>
+  <p class="sub">A rule-based due-diligence agent for Solana tokens. Paste a CoinGecko id
+  (e.g. <code>bonk</code>) or a Solana mint address — it pulls live market &amp; on-chain
+  data and returns a scored report with risk flags. No sign-up, no wallet, no paid API.</p>
+
+  <div class="card">
+    <div class="row">
+      <input id="tokenInput" type="text" placeholder="bonk  or  DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" autocomplete="off">
+      <button id="runBtn" onclick="runInvestigation()">Investigate</button>
+    </div>
+    <p class="muted" style="margin:12px 0 0">Try:
+      <button class="chip" onclick="setAndRun('bonk')">BONK</button>
+      <button class="chip" onclick="setAndRun('JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN')">JUP</button>
+      <button class="chip" onclick="setAndRun('So11111111111111111111111111111111111111112')">wSOL</button>
+    </p>
+  </div>
+
+  <div id="status" class="card hidden"><p class="spinner" id="statusText">Fetching live data…</p></div>
+  <div id="report"></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">How it works</h3>
+    <ol class="muted">
+      <li><b>Resolve</b> — a CoinGecko id is mapped to its Solana mint; a mint address is used directly.</li>
+      <li><b>Fetch</b> — token &amp; pools from GeckoTerminal, market/community/history from the CoinGecko API.</li>
+      <li><b>Score</b> — a transparent rule engine (liquidity 25%, activity 20%, maturity 20%, stability 15%, transparency 20%) grades the token A–F and raises risk flags.</li>
+      <li><b>Report</b> — the same engine powers the <a href="https://github.com/gangda665-boop/longtail-ai-agents">CLI version</a>: <code>node src/cli.js bonk</code>.</li>
+    </ol>
+    <p class="muted">No LLM, no paid service, no on-chain transactions — research only. Not investment advice.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Sample reports (real API data)</h3>
+    <p class="muted">Generated with the CLI on 2026-12-04:
+      <a href="https://github.com/gangda665-boop/longtail-ai-agents/blob/main/examples/bonk.md">BONK — 77/100 (B)</a> ·
+      <a href="https://github.com/gangda665-boop/longtail-ai-agents/blob/main/examples/jupiter-exchange-solana.md">JUP — 79/100 (B)</a> ·
+      <a href="https://github.com/gangda665-boop/longtail-ai-agents/blob/main/examples/wrapped-solana.md">wSOL — 87/100 (A)</a>
+    </p>
+  </div>
+
+  <footer>
+    Price, market and on-chain data by <a href="https://www.coingecko.com/">CoinGecko</a> —
+    CoinGecko API &amp; GeckoTerminal. Data by CoinGecko. Built for the CoinGecko × Superteam
+    “Long Tail” hackathon (AI Agents track), Dec 2026. Source:
+    <a href="https://github.com/gangda665-boop/longtail-ai-agents">github.com/gangda665-boop/longtail-ai-agents</a>
+  </footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
